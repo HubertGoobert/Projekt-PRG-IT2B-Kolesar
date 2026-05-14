@@ -6,6 +6,94 @@
     <title>Document</title>
 </head>
 <body>
+    <button id="case1-btn-test" onclick="addOrReplaceComponent(case1)">Case 1 test</button>
+    <button id="case1-btn-test" onclick="addOrReplaceComponent(case2)">Case 2 test</button>
+    <button id="case1-btn-test" onclick="addOrReplaceComponent(cpu1)">CPU 1 test</button>
+
+    <header>
+        <h1>pc konfigurator</h1>
+    </header>
+
+    <main>
+        <div>
+            <h4>tvuj pocitac</h4>
+        <div>
+            <table>
+                <tr>
+                    <th>Skříň</th>
+                    <td id="currentCaseHTML">N/A</td>
+                </tr>
+                <tr>
+                    <th>Základní deska</th>
+                    <td id="currentMBHTML">N/A</td>
+                </tr>
+                <tr>
+                    <th>Procesor</th>
+                    <td id="currentCPUHTML">N/A</td>
+                </tr>
+                <tr>
+                    <th>RAM</th>
+                    <td id="currentRAMHTML">N/A</td>
+                </tr>
+                <tr>
+                    <th>Grafická karta</th> 
+                    <td id="currentGPUHTML">N/A</td>
+                </tr>
+                <tr>
+                    <th>Zdroj</th>
+                    <td id="currentPSUHTML">N/A</td>
+                </tr>
+            </table>
+            
+            <img id="caseImage" style="width: 375px;" src="IMG_20260506_095111.jpg" alt="">
+            <table>
+                 <tr>
+                    <th>Cena</th>
+                    <td id="currentPriceHTML">0 Kč</td>
+                </tr>
+                <tr>
+                    <th>Spotřeba</th>
+                    <td id="currentPowerHTML">0W / 0W</td>
+                </tr>
+                <tr>
+                    <th>Automatický posudek výkonu</th>
+                    <td id="currentPerformanceHTML">N/A</td>
+                </tr>
+            </table>
+            <h2>
+                Problémy
+            </h2>
+            <table id="warningTable">
+
+            </table>
+        </div>
+        </div> <!-- levá strana-->
+
+        <div>
+            <h2>Seznam komponentů</h2>
+            <div id="componentTypeSelector">
+                <button onclick="showComponentType('case')">Skříně</button>
+                <button onclick="showComponentType('motherboard')">Základní desky</button>
+                <button onclick="showComponentType('cpu')">Procesory</button>
+                <button onclick="showComponentType('ram')">RAM</button>
+                <button onclick="showComponentType('gpu')">Grafické karty</button>
+                <button onclick="showComponentType('psu')">Zdroj</button>
+            </div>
+            <table id="componentsTable">
+                <tr>
+                    <th>Název</th>
+                    <th>Typ</th>
+                    <th>Cena</th>
+                    <th>Výkon</th>
+                    <th>Další...</th>
+                </tr>
+            </table>
+        </div> <!-- pravá strana-->
+    </main>
+
+    <footer>
+        <p>jeste nemam vubec dokonceny html</p>
+    </footer>
     <script src="data.js"></script>
     <script src="script.js"></script>
 </body>

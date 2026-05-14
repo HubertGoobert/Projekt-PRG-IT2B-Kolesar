@@ -148,3 +148,10 @@ var gpu3 = new gpu("gpu", 250, "AMD Radeon RX 6700 XT", "AMD", 479.99, 2.3, 2560
 var psu1 = new psu("psu", 0, "Corsair RM750x", "Corsair", 129.99, 750, "Gold");
 var psu2 = new psu("psu", 0, "Corsair RM550x", "Corsair", 109.99, 550, "Silver");
 var psu3 = new psu("psu", 0, "Corsair RM450x", "Corsair", 69.99, 450, "Bronze");
+// skupina komponentů pro snadné procházení v html
+const pc_case_all = [case1, case2, case3];
+const motherboard_all = [motherboard1, motherboard2, motherboard3];
+const cpu_all = [cpu1, cpu2, cpu3];
+const ram_all = [ram1, ram2, ram3];
+const gpu_all = [gpu1, gpu2, gpu3];
+const psu_all = [psu1, psu2, psu3];

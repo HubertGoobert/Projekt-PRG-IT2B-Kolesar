@@ -11,6 +11,7 @@ const cpuHtmlElement = document.getElementById("currentCPUHTML");
 const ramHtmlElement = document.getElementById("currentRAMHTML");
 const gpuHtmlElement = document.getElementById("currentGPUHTML");
 const psuHtmlElement = document.getElementById("currentPSUHTML");
+const compTableHtmlElement = document.getElementById("componentsTable");
 console.log(caseHtmlElement);
 //test logiky
 currentCase = case2;

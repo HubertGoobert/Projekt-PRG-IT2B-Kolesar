@@ -12,6 +12,8 @@ const ramHtmlElement = document.getElementById("currentRAMHTML") as HTMLElement;
 const gpuHtmlElement = document.getElementById("currentGPUHTML") as HTMLElement;
 const psuHtmlElement = document.getElementById("currentPSUHTML") as HTMLElement;
 
+const compTableHtmlElement = document.getElementById("componentsTable") as HTMLElement;
+
 
 console.log(caseHtmlElement)
 //test logiky
@@ -64,3 +66,4 @@ function showComponentType(component: string) {
     console.log(`LOG: Měnění listu na komponenty: ${component}`)
     // zkontrolovat předem kompatibilitu
 }
+

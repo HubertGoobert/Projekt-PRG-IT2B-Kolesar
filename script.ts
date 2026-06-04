@@ -5,6 +5,9 @@ var currentRAM
 var currentGPU
 var currentPSU
 
+var componentsInList:any = [];
+
+
 const caseHtmlElement = document.getElementById("currentCaseHTML") as HTMLElement;
 const motherboardHtmlElement = document.getElementById("currentMBHTML") as HTMLElement;
 const cpuHtmlElement = document.getElementById("currentCPUHTML") as HTMLElement;
@@ -34,7 +37,7 @@ console.log(currentPSU.checkPowerBudget(currentCPU, currentGPU, currentMotherboa
 
 // end testing segment
 
-function addOrReplaceComponent(component: component) {
+function addOrReplaceComponent(component: any) {
     if (component.type === "case") {
         currentCase = component as pc_case;
         caseHtmlElement.innerText = currentCase.model
@@ -62,8 +65,58 @@ function addOrReplaceComponent(component: component) {
     console.log(`LOG: Přidán komponent typu [${component.type}], model: "${component.model}"`);
 }
 
-function showComponentType(component: string) {
-    console.log(`LOG: Měnění listu na komponenty: ${component}`)
-    // zkontrolovat předem kompatibilitu
+function updateComponentList(): void {
+    compTableHtmlElement.innerHTML = "<tr><th>Název</th><th>Cena</th><th>Spotřeba</th></tr>";
+    for (let compElement of componentsInList) {
+        var newElm = document.createElement("tr");
+        console.log(compElement.componentLink);
+        newElm.innerHTML = `<td>${compElement.name}</td>
+                            <td>${compElement.price} Kč</td>
+                            <td>${compElement.power}W</td>
+                            <td><button onclick="addOrReplaceComponent(compElement.componentLink)">Vybrat</button></td>`;
+        compTableHtmlElement.appendChild(newElm);
+    }
+    console.log(componentsInList)
 }
 
+function addComponentToList(component: component): void {
+    componentsInList.push({name: component.model, price: component.price, power: component.power, componentLink: component});
+}
+
+function showComponentType(type: string):void {
+    componentsInList = [];
+    
+    if (type === "case") {
+        for (const listCase of pc_case_all) {
+            addComponentToList(listCase);
+        }
+    } else if (type === "motherboard") {
+        for (const listMB of motherboard_all) {
+            addComponentToList(listMB);
+        }
+    } else if (type === "cpu") {
+        for (const listCPU of cpu_all) {
+            addComponentToList(listCPU);
+        }
+    } else if (type === "ram") {
+        for (const listRAM of ram_all) {
+            addComponentToList(listRAM);
+        }
+    } else if (type === "gpu") {
+        for (const listGPU of gpu_all) {
+            addComponentToList(listGPU);
+        }
+    } else if (type === "psu") {
+        for (const listPSU of psu_all) {
+            addComponentToList(listPSU);
+        }
+    }
+    updateComponentList();
+}
+
+
+
+
+
+
+updateComponentList();

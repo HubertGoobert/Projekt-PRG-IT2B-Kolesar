@@ -5,8 +5,11 @@ var currentRAM
 var currentGPU
 var currentPSU
 
+// variables pro přítomné komponenty
+
 var componentsInList:any = [];
 
+// tabulka pro část výběrového rozhraní
 
 const caseHtmlElement = document.getElementById("currentCaseHTML") as HTMLElement;
 const motherboardHtmlElement = document.getElementById("currentMBHTML") as HTMLElement;
@@ -22,10 +25,7 @@ const currentPriceHTML = document.getElementById("currentPriceHTML") as HTMLElem
 const currentPowerHTML = document.getElementById("currentPowerHTML") as HTMLElement;
 const currentPerformanceHTML = document.getElementById("currentPerformanceHTML") as HTMLElement;
 
-
-console.log(caseHtmlElement)
-
-// end testing segment
+// html elementy
 
 function addOrReplaceComponent(component: any) {
     if (component.type === "case") {
@@ -56,9 +56,24 @@ function addOrReplaceComponent(component: any) {
     updateComponentList();
 }
 
+// přidání nebo nahrazení částí
+
+function resetWarnings(): void {
+    warningTableHTMLElement.innerHTML = "";
+}
+
+function addWarning(warningText: string): void {
+    var newWarning = document.createElement("tr");
+    newWarning.innerHTML = `<td>${warningText}</td>`;
+    warningTableHTMLElement.appendChild(newWarning);
+}
+
+// varování pro uživatele
+
 function updateComponentList(): void {
     compTableHtmlElement.innerHTML = "<tr><th>Název</th><th>Cena</th><th>Spotřeba</th></tr>";
     for (let compElement of componentsInList) {
+        // přidání html prvků
         var newElm = document.createElement("tr");
         console.log(compElement.componentLink);
         newElm.innerHTML = `<td>${compElement.name}</td>
@@ -68,6 +83,7 @@ function updateComponentList(): void {
         const btn = document.createElement("button");
         btn.textContent = "Vybrat";
         btn.addEventListener("click", () => addOrReplaceComponent(compElement.componentLink));
+        // zde je eventListener potřebný, s onClick by neměl přístup ke compElement!
         btnTd.appendChild(btn);
         newElm.appendChild(btnTd);
         compTableHtmlElement.appendChild(newElm);
@@ -76,11 +92,15 @@ function updateComponentList(): void {
 
     // update ostatních věcí
     // PSU budget
-    currentPowerHTML.innerText = `${(currentCPU ? currentCPU.power : 0) +
-                                                        (currentGPU ? currentGPU.power : 0) +
-                                                        (currentMotherboard ? currentMotherboard.power : 0) +
-                                                        (currentRAM ? currentRAM.power : 0) +
-                                                        (currentCase ? currentCase.power : 0)}W / ${currentPSU ? currentPSU.wattage : 0}W`;
+
+    let totalPower = (currentCPU ? currentCPU.power : 0) +
+                        (currentGPU ? currentGPU.power : 0) +
+                        (currentMotherboard ? currentMotherboard.power : 0) +
+                        (currentRAM ? currentRAM.power : 0) +
+                        (currentCase ? currentCase.power : 0)
+
+    let psuPower = currentPSU ? currentPSU.wattage : 0;
+    currentPowerHTML.innerText = `${totalPower}W / ${psuPower}W`;
 
     // cena
     currentPriceHTML.innerText = `Cena: ${(currentCPU ? currentCPU.price : 0) +                                                        
@@ -104,19 +124,70 @@ function updateComponentList(): void {
     }
     currentPerformanceHTML.innerText = performanceStr;
 
+    // Warning Tabulka, první reset
+    resetWarnings();
+
     // Config completed?
 
     if (currentCPU && currentGPU && currentMotherboard && currentRAM && currentCase && currentPSU) {
-        console.log("yayyy");
+        // kompatibilita
+
+        // MB s CPU
+        if (currentCPU && currentMotherboard) {
+            if (currentMotherboard.CPUcompatible(currentCPU) === false) {
+                addWarning("Nekompatibilní CPU a základní deska.");
+            }
+        }
+
+        // MB s RAM
+        if (currentMotherboard && currentRAM) {
+            if (currentMotherboard.RAMcompatible(currentRAM) === false) {
+                addWarning("Nekompatibilní základní deska a RAM.");
+            }
+        }
+        // MB s GPU
+        if (currentMotherboard && currentGPU) {
+            if (currentMotherboard.PCIecompatible(currentGPU) === false) {
+                addWarning("Nekompatibilní základní deska a grafická karta.");
+            }
+        }
+
+        // Case s MB
+        if (currentCase && currentMotherboard) {
+            if (!currentCase.fitsMB(currentMotherboard)) {
+                addWarning("Zvolená skříň není kompatibilní se zvolenou základní deskou z důvodu velikosti.");
+            }
+        }
+
+        // Power Budget
+        if (currentPSU) {
+            if (!currentPSU.checkPowerBudget(currentCPU, currentGPU, currentMotherboard, currentRAM, currentCase)) {
+                addWarning("Zvolený zdroj nedostačuje pro zvolenou konfiguraci.");
+            }
+        }
+
+        // Case fits GPU
+        if (currentCase && currentGPU) {
+            if (!currentCase.fitsGPU(currentGPU)) {
+                addWarning("Zvolená skříň není kompatibilní se zvolenou grafickou kartou z důvodu velikosti.");
+            }
+        }
+
     } else {
+        var warningText = "Neúplná konfigurace.";
+        addWarning(warningText);
     }
 
 
 }
 
+
+
 function addComponentToList(component: component): void {
     componentsInList.push({name: component.model, price: component.price, power: component.power, componentLink: component});
 }
+
+// zobrazení komponent pro výběr
 
 function showComponentType(type: string):void {
     componentsInList = [];
@@ -148,6 +219,8 @@ function showComponentType(type: string):void {
     }
     updateComponentList();
 }
+
+// vybírání typu komponent pro zobrazení
 
 
 
